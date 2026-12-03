@@ -152,6 +152,8 @@ body{background:#eef1f0;font-size:13px;color:#1a1a1a}
 .p-dose:empty::before{content:"+ dose";color:#aaa;font-weight:600;font-style:italic}
 .rep{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:800;color:#fff;background:#8a8f8c;border-radius:9px;padding:0 5px;line-height:15px;vertical-align:middle}
 .dose-edit{width:76px;border:1.5px solid #1D9E75;border-radius:5px;padding:2px 5px;font-size:12px;font-weight:700}
+.stack .prod-card.row{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;padding:6px 8px}
+.stack .prod-card.row .p-name{flex:none;width:100%}
 .mode-res .prod-card.row{padding:9px 11px}
 .mode-res .prod-card.row .p-name{font-size:15px}
 .mode-res .prod-card.row .p-dose{font-size:14px}
@@ -191,7 +193,7 @@ body{background:#eef1f0;font-size:13px;color:#1a1a1a}
   .tb{padding:9px 10px;font-size:12.5px}
   .janela-col{flex:1 1 auto}
   .vitrine{max-width:260px;margin:8px auto 0}
-  .prod-card.row{flex:1 1 100%}
+  .prod-card.row,.stack .prod-card.row{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between}
   .ver{padding:0 12px 8px}
 }
 
@@ -244,6 +246,9 @@ body{background:#eef1f0;font-size:13px;color:#1a1a1a}
   .pill{padding:0 calc(1.8mm*var(--k,1))}
   .rep{font-size:calc(8pt*var(--k,1));line-height:calc(10pt*var(--k,1));padding:0 1mm;border-radius:2mm;margin-left:1mm}
   .p-dose:empty{display:none}
+  .stack .prod-card.row{padding:calc(1.3mm*var(--k,1)) calc(1.8mm*var(--k,1));gap:.3mm}
+  .stack .prod-card.row .p-name{font-size:calc(10.5pt*var(--k,1))}
+  .stack .prod-card.row .p-dose{font-size:calc(10pt*var(--k,1))}
   .mode-res .prod-card.row{padding:calc(2.2mm*var(--k,1)) calc(2.6mm*var(--k,1))}
   .mode-res .prod-card.row .p-name{font-size:calc(14pt*var(--k,1))}
   .mode-res .prod-card.row .p-dose{font-size:calc(13pt*var(--k,1))}
@@ -289,6 +294,9 @@ body{background:#eef1f0;font-size:13px;color:#1a1a1a}
 .cap .pill{padding:0 calc(1.8mm*var(--k,1))}
 .cap .rep{font-size:calc(8pt*var(--k,1));line-height:calc(10pt*var(--k,1));padding:0 1mm;border-radius:2mm;margin-left:1mm}
 .cap .p-dose:empty{display:none}
+.cap .stack .prod-card.row{padding:calc(1.3mm*var(--k,1)) calc(1.8mm*var(--k,1));gap:.3mm}
+.cap .stack .prod-card.row .p-name{font-size:calc(10.5pt*var(--k,1))}
+.cap .stack .prod-card.row .p-dose{font-size:calc(10pt*var(--k,1))}
 .cap .mode-res .prod-card.row{padding:calc(2.2mm*var(--k,1)) calc(2.6mm*var(--k,1))}
 .cap .mode-res .prod-card.row .p-name{font-size:calc(14pt*var(--k,1))}
 .cap .mode-res .prod-card.row .p-dose{font-size:calc(13pt*var(--k,1))}
@@ -657,7 +665,7 @@ function renderConn(S){
 }
 
 /* ---------- VITRINE: embalagens sobrepostas, posições em % do quadro (independe de tela/impressão) ---------- */
-const VK=8.5;                        // largura do cartão / altura da vitrine (altura igual em todas as colunas)
+const VK=9.4;                        // largura do cartão / altura da vitrine (altura igual em todas as colunas)
 function layoutRow(list,hp,cap,VR){
   let h=hp,res=null;
   for(let t=0;t<40;t++){
@@ -753,7 +761,7 @@ function renderTimeline(){
   else k=mx<=6?1:mx<=8?0.85:0.7;
   row.style.setProperty('--k',k);
   row.classList.toggle('vmode',viewMode==='lista'&&mx<=2);
-  row.classList.remove('mode-vit','mode-lista','mode-res');row.classList.add('mode-'+viewMode);
+  row.classList.toggle('stack',S.length>=7&&viewMode!=='lista');row.classList.remove('mode-vit','mode-lista','mode-res');row.classList.add('mode-'+viewMode);
   const used=[...new Set(apps.map(a=>a.cat))];
   renderActiveLabel();renderResumo();
   $('legend').innerHTML=used.map(c=>'<div class="legend-item"><div class="legend-dot" style="background:'+CATEGORIAS[c].color+'"></div><span>'+c+'</span></div>').join('');
